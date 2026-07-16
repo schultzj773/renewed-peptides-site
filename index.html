@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Renewed Peptides — premium research-grade peptides for laboratory use only. Order via WhatsApp @RenewedPeps.">
+    <title>Renewed Peptides • Premium Research Peptides</title>
+    <link rel="icon" href="Logo.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --wa-green: #25d366;
+            --chem-cyan: #22d3ee;
+            --chem-blue: #3b82f6;
+            --chem-violet: #8b5cf6;
+            --deep-space: #020617;
+            --lab-navy: #0a1628;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--deep-space);
+            color: #fff;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* ========== Chemistry + future background system ========== */
+        .site-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 90% 60% at 50% -10%, rgba(34, 211, 238, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 40% at 90% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 45% 35% at 10% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 70% 90%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                linear-gradient(165deg, #020617 0%, #0a1628 35%, #020617 70%, #050a14 100%);
+        }
+
+        /* Technical grid */
+        .site-bg__grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+        }
+
+        /* Hexagon / molecular lattice */
+        .site-bg__hex {
+            position: absolute;
+            inset: 0;
+            opacity: 0.35;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%2322d3ee' stroke-opacity='0.12' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23d4af37' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 56px 100px;
+            animation: hexDrift 60s linear infinite;
+        }
+
+        @keyframes hexDrift {
+            from { background-position: 0 0; }
+            to { background-position: 56px 100px; }
+        }
+
+        /* Scan line (subtle future UI) */
+        .site-bg__scan {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.03) 2px,
+                rgba(0, 0, 0, 0.03) 4px
+            );
+            opacity: 0.5;
+        }
+
+        /* Soft moving light orbs */
+        .site-bg__orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: orbFloat 18s ease-in-out infinite;
+        }
+
+        .site-bg__orb--1 {
+            width: 420px;
+            height: 420px;
+            top: -8%;
+            left: -5%;
+            background: rgba(34, 211, 238, 0.14);
+            animation-delay: 0s;
+        }
+
+        .site-bg__orb--2 {
+            width: 360px;
+            height: 360px;
+            top: 40%;
+            right: -8%;
+            background: rgba(139, 92, 246, 0.12);
+            animation-delay: -6s;
+            animation-duration: 22s;
+        }
+
+        .site-bg__orb--3 {
+            width: 300px;
+            height: 300px;
+            bottom: 5%;
+            left: 30%;
+            background: rgba(212, 175, 55, 0.1);
+            animation-delay: -12s;
+            animation-duration: 20s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, 40px) scale(1.08); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* SVG molecule layer */
+        .site-bg__molecules {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.55;
+        }
+
+        .site-bg__molecules .bond {
+            stroke: rgba(34, 211, 238, 0.25);
+            stroke-width: 1.2;
+        }
+
+        .site-bg__molecules .bond-gold {
+            stroke: rgba(212, 175, 55, 0.2);
+            stroke-width: 1;
+        }
+
+        .site-bg__molecules .atom {
+            fill: rgba(34, 211, 238, 0.35);
+            filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.5));
+        }
+
+        .site-bg__molecules .atom-gold {
+            fill: rgba(212, 175, 55, 0.4);
+            filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.45));
+        }
+
+        .site-bg__molecules .atom-violet {
+            fill: rgba(139, 92, 246, 0.4);
+            filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.45));
+        }
+
+        .mol-group {
+            animation: molPulse 8s ease-in-out infinite;
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+
+        .mol-group:nth-child(2) { animation-delay: -2s; animation-duration: 10s; }
+        .mol-group:nth-child(3) { animation-delay: -4s; animation-duration: 12s; }
+        .mol-group:nth-child(4) { animation-delay: -1s; animation-duration: 9s; }
+        .mol-group:nth-child(5) { animation-delay: -5s; animation-duration: 11s; }
+
+        @keyframes molPulse {
+            0%, 100% { opacity: 0.45; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.9; transform: scale(1.04) rotate(2deg); }
+        }
+
+        /* Floating particles */
+        .site-bg__particles {
+            position: absolute;
+            inset: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: rgba(34, 211, 238, 0.7);
+            box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+            animation: particleRise linear infinite;
+        }
+
+        .particle:nth-child(odd) {
+            background: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+
+        .particle:nth-child(3n) {
+            background: rgba(139, 92, 246, 0.65);
+            box-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+            width: 2px;
+            height: 2px;
+        }
+
+        @keyframes particleRise {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.5; }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Horizon glow line */
+        .site-bg__horizon {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 18%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.25), rgba(212, 175, 55, 0.35), rgba(139, 92, 246, 0.25), transparent);
+            box-shadow: 0 0 40px 8px rgba(34, 211, 238, 0.08);
+        }
+
+        /* Keep page content above background */
+        .site-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .gold-text {
+            color: #d4af37;
+        }
+
+        .section-header {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #d4af37, #22d3ee, transparent);
+        }
+
+        .section-header.centered:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.75) 0%, rgba(2, 6, 23, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(34, 211, 238, 0.12);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                0 20px 40px -10px rgba(0, 0, 0, 0.45),
+                0 0 30px -8px rgba(34, 211, 238, 0.2),
+                0 0 20px -8px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-link {
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #d4af37;
+        }
+
+        .modal {
+            animation: modalPopIn 0.2s ease forwards;
+        }
+
+        @keyframes modalPopIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .luxury-gradient {
+            background: transparent;
+            position: relative;
+        }
+
+        .luxury-gradient::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 50% at 50% 0%, rgba(34, 211, 238, 0.1) 0%, transparent 55%),
+                radial-gradient(ellipse 40% 40% at 80% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, rgba(10, 22, 40, 0.4) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .luxury-gradient > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .peptide-badge {
+            background: rgba(34, 211, 238, 0.1);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        .research-banner {
+            background: linear-gradient(90deg, rgba(10, 22, 40, 0.95), rgba(2, 6, 23, 0.98), rgba(10, 22, 40, 0.95));
+            border-bottom: 1px solid rgba(34, 211, 238, 0.15);
+            backdrop-filter: blur(12px);
+        }
+
+        nav.bg-zinc-900\/95,
+        nav {
+            background: rgba(2, 6, 23, 0.85) !important;
+            border-bottom-color: rgba(34, 211, 238, 0.12) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .filter-btn.active {
+            background: #d4af37;
+            color: #0f172a;
+            border-color: #d4af37;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #b8962e 100%);
+            color: #0f172a;
+            transition: all 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20bd5a;
+            transform: translateY(-1px);
+        }
+
+        .vial-icon {
+            background:
+                radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.12) 0%, transparent 50%),
+                linear-gradient(145deg, rgba(15, 23, 42, 0.95) 0%, rgba(2, 6, 23, 0.98) 100%);
+            border: 1px solid rgba(34, 211, 238, 0.18);
+        }
+
+        .hero-glow {
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 50% 30%, rgba(34, 211, 238, 0.08) 0%, transparent 70%);
+        }
+
+        .wa-float {
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Glass panels for sections */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(34, 211, 238, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        footer {
+            background: rgba(2, 6, 23, 0.9) !important;
+            border-top-color: rgba(34, 211, 238, 0.12) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .site-bg__hex,
+            .site-bg__orb,
+            .mol-group,
+            .particle {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-white antialiased">
+
+    <!-- Chemistry + futuristic fixed background -->
+    <div class="site-bg" aria-hidden="true">
+        <div class="site-bg__grid"></div>
+        <div class="site-bg__hex"></div>
+        <div class="site-bg__orb site-bg__orb--1"></div>
+        <div class="site-bg__orb site-bg__orb--2"></div>
+        <div class="site-bg__orb site-bg__orb--3"></div>
+        <svg class="site-bg__molecules" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <!-- Molecule cluster 1 — left -->
+            <g class="mol-group">
+                <line class="bond" x1="80" y1="120" x2="140" y2="90"/>
+                <line class="bond" x1="140" y1="90" x2="200" y2="130"/>
+                <line class="bond" x1="140" y1="90" x2="160" y2="40"/>
+                <line class="bond-gold" x1="200" y1="130" x2="240" y2="90"/>
+                <line class="bond" x1="200" y1="130" x2="220" y2="190"/>
+                <circle class="atom" cx="80" cy="120" r="5"/>
+                <circle class="atom-gold" cx="140" cy="90" r="7"/>
+                <circle class="atom" cx="200" cy="130" r="5"/>
+                <circle class="atom-violet" cx="160" cy="40" r="4"/>
+                <circle class="atom" cx="240" cy="90" r="4"/>
+                <circle class="atom-gold" cx="220" cy="190" r="5"/>
+            </g>
+            <!-- Molecule cluster 2 — top right -->
+            <g class="mol-group">
+                <line class="bond" x1="900" y1="80" x2="960" y2="120"/>
+                <line class="bond" x1="960" y1="120" x2="1020" y2="80"/>
+                <line class="bond-gold" x1="960" y1="120" x2="980" y2="180"/>
+                <line class="bond" x1="1020" y1="80" x2="1080" y2="110"/>
+                <line class="bond" x1="900" y1="80" x2="880" y2="140"/>
+                <circle class="atom-gold" cx="900" cy="80" r="5"/>
+                <circle class="atom" cx="960" cy="120" r="7"/>
+                <circle class="atom-violet" cx="1020" cy="80" r="5"/>
+                <circle class="atom" cx="980" cy="180" r="4"/>
+                <circle class="atom-gold" cx="1080" cy="110" r="4"/>
+                <circle class="atom" cx="880" cy="140" r="4"/>
+            </g>
+            <!-- Hexagon ring — center-left -->
+            <g class="mol-group">
+                <polygon class="bond" points="320,380 380,350 440,380 440,440 380,470 320,440" fill="none" stroke="rgba(34,211,238,0.2)" stroke-width="1.2"/>
+                <line class="bond-gold" x1="380" y1="350" x2="400" y2="290"/>
+                <line class="bond" x1="440" y1="380" x2="500" y2="360"/>
+                <line class="bond" x1="320" y1="440" x2="260" y2="460"/>
+                <circle class="atom" cx="320" cy="380" r="4"/>
+                <circle class="atom-gold" cx="380" cy="350" r="6"/>
+                <circle class="atom" cx="440" cy="380" r="4"/>
+                <circle class="atom-violet" cx="440" cy="440" r="4"/>
+                <circle class="atom" cx="380" cy="470" r="5"/>
+                <circle class="atom-gold" cx="320" cy="440" r="4"/>
+                <circle class="atom" cx="400" cy="290" r="4"/>
+                <circle class="atom" cx="500" cy="360" r="3"/>
+                <circle class="atom-violet" cx="260" cy="460" r="3"/>
+            </g>
+            <!-- Peptide-like chain — bottom right -->
+            <g class="mol-group">
+                <line class="bond" x1="780" y1="520" x2="840" y2="500"/>
+                <line class="bond" x1="840" y1="500" x2="900" y2="540"/>
+                <line class="bond-gold" x1="900" y1="540" x2="960" y2="510"/>
+                <line class="bond" x1="960" y1="510" x2="1020" y2="550"/>
+                <line class="bond" x1="840" y1="500" x2="850" y2="440"/>
+                <line class="bond" x1="900" y1="540" x2="910" y2="600"/>
+                <line class="bond-gold" x1="960" y1="510" x2="990" y2="460"/>
+                <circle class="atom" cx="780" cy="520" r="5"/>
+                <circle class="atom-gold" cx="840" cy="500" r="6"/>
+                <circle class="atom" cx="900" cy="540" r="5"/>
+                <circle class="atom-violet" cx="960" cy="510" r="6"/>
+                <circle class="atom" cx="1020" cy="550" r="5"/>
+                <circle class="atom-gold" cx="850" cy="440" r="4"/>
+                <circle class="atom" cx="910" cy="600" r="4"/>
+                <circle class="atom" cx="990" cy="460" r="3"/>
+            </g>
+            <!-- Small cluster — mid right -->
+            <g class="mol-group">
+                <line class="bond" x1="1050" y1="320" x2="1100" y2="300"/>
+                <line class="bond-gold" x1="1100" y1="300" x2="1140" y2="340"/>
+                <line class="bond" x1="1100" y1="300" x2="1120" y2="250"/>
+                <circle class="atom-violet" cx="1050" cy="320" r="4"/>
+                <circle class="atom" cx="1100" cy="300" r="6"/>
+                <circle class="atom-gold" cx="1140" cy="340" r="4"/>
+                <circle class="atom" cx="1120" cy="250" r="3"/>
+            </g>
+            <!-- DNA-like double helix suggestion — bottom left -->
+            <g class="mol-group" opacity="0.7">
+                <path class="bond" d="M120 580 Q160 620 120 660 Q80 700 120 740" fill="none"/>
+                <path class="bond-gold" d="M180 580 Q140 620 180 660 Q220 700 180 740" fill="none"/>
+                <line class="bond" x1="130" y1="600" x2="170" y2="600"/>
+                <line class="bond-gold" x1="125" y1="640" x2="175" y2="640"/>
+                <line class="bond" x1="120" y1="680" x2="180" y2="680"/>
+                <line class="bond-gold" x1="125" y1="720" x2="175" y2="720"/>
+                <circle class="atom" cx="120" cy="580" r="3"/>
+                <circle class="atom-gold" cx="180" cy="580" r="3"/>
+                <circle class="atom" cx="120" cy="740" r="3"/>
+                <circle class="atom-violet" cx="180" cy="740" r="3"/>
+            </g>
+        </svg>
+        <div class="site-bg__particles" id="particles"></div>
+        <div class="site-bg__horizon"></div>
+        <div class="site-bg__scan"></div>
+    </div>
+
+    <div class="site-content">
+
+    <!-- Research Disclaimer Banner -->
+    <div class="research-banner py-2.5 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-center gap-x-3">
+            <i class="fa-solid fa-flask text-amber-400 shrink-0"></i>
+            <span class="font-medium text-zinc-300">
+                All products are sold strictly for
+                <span class="font-semibold text-white">laboratory and research use only</span>.
+                Not for human consumption or therapeutic use.
+            </span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-x-3 group">
+                    <img src="Logo.png" alt="Renewed Peptides Logo"
+                         class="h-11 w-11 object-contain"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="hidden w-11 h-11 bg-zinc-800 rounded-full items-center justify-center border border-amber-400/30">
+                        <i class="fa-solid fa-chess-rook text-amber-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl sm:text-2xl tracking-tighter">RENEWED</span>
+                        <span class="font-bold text-xl sm:text-2xl tracking-tighter gold-text">PEPTIDES</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#shop" class="nav-link text-zinc-300">Shop</a>
+                    <a href="#about" class="nav-link text-zinc-300">About</a>
+                    <a href="#research" class="nav-link text-zinc-300">Research</a>
+                    <a href="#pricing" class="nav-link text-zinc-300">Pricing</a>
+                    <a href="#faq" class="nav-link text-zinc-300">FAQ</a>
+                </div>
+
+                <!-- Order via WhatsApp & Mobile Menu -->
+                <div class="flex items-center gap-x-2 sm:gap-x-4">
+                    <a id="nav-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                       class="btn-whatsapp flex items-center gap-x-2 px-4 sm:px-5 py-2.5 rounded-2xl font-medium text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">Order on WhatsApp</span>
+                        <span class="sm:hidden">Order</span>
+                    </a>
+
+                    <button type="button" class="md:hidden p-3 text-zinc-400 hover:text-white" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 pb-4 pt-2 space-y-1">
+                <a href="#shop" class="block py-2.5 text-sm text-zinc-300 hover:text-amber-400" onclick="toggleMobileMenu()">Shop</a>
+                <a href="#about" class="block py-2.5 text-sm text-zinc-300 hover:text-amber-400" onclick="toggleMobileMenu()">About</a>
+                <a href="#research" class="block py-2.5 text-sm text-zinc-300 hover:text-amber-400" onclick="toggleMobileMenu()">Research</a>
+                <a href="#pricing" class="block py-2.5 text-sm text-zinc-300 hover:text-amber-400" onclick="toggleMobileMenu()">Pricing</a>
+                <a href="#faq" class="block py-2.5 text-sm text-zinc-300 hover:text-amber-400" onclick="toggleMobileMenu()">FAQ</a>
+                <a id="mobile-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                   class="block py-2.5 text-sm text-emerald-400 font-medium" onclick="toggleMobileMenu()">
+                    <i class="fa-brands fa-whatsapp mr-2"></i>Order on WhatsApp @RenewedPeps
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="home" class="luxury-gradient relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
+        <div class="hero-glow absolute inset-0 pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.25em] gold-text font-medium mb-5">Premium Research Compounds</p>
+            <h1 class="heading-serif text-4xl sm:text-5xl md:text-6xl leading-tight mb-6">
+                Precision Peptides for<br>
+                <span class="gold-text">Serious Research</span>
+            </h1>
+            <p class="text-zinc-400 text-base sm:text-lg md:text-xl leading-relaxed mb-6 max-w-2xl mx-auto">
+                High-purity research peptides, third-party tested and packaged for laboratory excellence.
+                Trusted by researchers who demand consistency and transparency.
+            </p>
+            <p class="text-sm text-zinc-500 mb-10">
+                Purchases are handled on WhatsApp —
+                <span class="text-emerald-400 font-medium">@RenewedPeps</span>
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#shop" class="btn-gold px-8 py-3.5 rounded-2xl font-semibold text-sm inline-flex items-center gap-2">
+                    Browse Catalog
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <a id="hero-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                   class="btn-whatsapp px-8 py-3.5 rounded-2xl font-semibold text-sm inline-flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Order on WhatsApp
+                </a>
+            </div>
+            <div class="mt-14 flex flex-wrap justify-center gap-6 sm:gap-10 text-sm text-zinc-400">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-certificate gold-text"></i>
+                    <span>≥99% Purity</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-vial gold-text"></i>
+                    <span>HPLC &amp; MS Tested</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-truck-fast gold-text"></i>
+                    <span>Discreet Shipping</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shop -->
+    <section id="shop" class="py-20 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+                <div>
+                    <h2 class="heading-serif text-3xl md:text-4xl section-header mb-4">Research Catalog</h2>
+                    <p class="text-zinc-400 mt-6 max-w-lg">
+                        Curated research-grade peptides. To order, message us on WhatsApp
+                        <span class="text-emerald-400 font-medium">@RenewedPeps</span>
+                        — we will confirm availability, pricing, and shipping.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2" id="filter-bar" role="group" aria-label="Filter products">
+                    <button type="button" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium border border-zinc-700 text-zinc-300 hover:border-amber-400/50 transition" data-filter="all">All</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border border-zinc-700 text-zinc-300 hover:border-amber-400/50 transition" data-filter="healing">Healing</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border border-zinc-700 text-zinc-300 hover:border-amber-400/50 transition" data-filter="growth">Growth</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border border-zinc-700 text-zinc-300 hover:border-amber-400/50 transition" data-filter="cognitive">Cognitive</button>
+                    <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border border-zinc-700 text-zinc-300 hover:border-amber-400/50 transition" data-filter="metabolic">Metabolic</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-14">
+                <h2 class="heading-serif text-3xl md:text-4xl section-header centered">Transparent Pricing</h2>
+                <p class="text-zinc-400 mt-10 max-w-2xl mx-auto">
+                    Competitive research pricing with bulk options for laboratories.
+                    Message <span class="text-emerald-400 font-medium">@RenewedPeps</span> on WhatsApp for current quotes and multi-pack savings.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="glass-panel rounded-2xl p-8 hover:border-amber-400/30 transition">
+                    <p class="text-xs uppercase tracking-widest text-zinc-500 mb-2">Standard</p>
+                    <h3 class="heading-serif text-2xl mb-1">Single Vial</h3>
+                    <p class="gold-text text-3xl font-bold mb-4">Catalog</p>
+                    <ul class="space-y-2 text-sm text-zinc-400 mb-8">
+                        <li><i class="fa-solid fa-check gold-text mr-2"></i>Listed catalog pricing</li>
+                        <li><i class="fa-solid fa-check gold-text mr-2"></i>COA on request</li>
+                        <li><i class="fa-solid fa-check gold-text mr-2"></i>Standard shipping</li>
+                    </ul>
+                    <a href="#shop" class="block text-center border border-zinc-700 rounded-xl py-3 text-sm font-medium hover:border-amber-400/50 transition">View Catalog</a>
+                </div>
+                <div class="glass-panel rounded-2xl p-8 relative hover:border-amber-400/60 transition shadow-lg shadow-cyan-900/10" style="border-color: rgba(212,175,55,0.4);">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 peptide-badge text-[10px] uppercase tracking-wider font-bold px-3 py-1 rounded-full">Popular</span>
+                    <p class="text-xs uppercase tracking-widest text-zinc-500 mb-2">Lab</p>
+                    <h3 class="heading-serif text-2xl mb-1">Multi-Pack</h3>
+                    <p class="gold-text text-3xl font-bold mb-4">Save 10%</p>
+                    <ul class="space-y-2 text-sm text-zinc-400 mb-8">
+                        <li><i class="fa-solid fa-check gold-text mr-2"></i>3+ same compound</li>
+                        <li><i class="fa-solid fa-check gold-text mr-2"></i>Batch-matched lots</li>
+                        <li><i class="fa-solid fa-check gold-text mr-2"></i>Priority packing</li>
+                    </ul>
+                    <a id="pricing-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                       class="btn-whatsapp block text-center rounded-xl py-3 text-sm font-semibold">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Order on WhatsApp
+                    </a>
+                </div>
+                <div class="glass-panel rounded-2xl p-8 hover:border-amber-400/30 transition">
+                    <p class="text-xs uppercase tracking-widest text-zinc-500 mb-2">Institution</p>
+                    <h3 class="heading-serif text-2xl mb-1">Bulk / PO</h3>
+                    <p class="gold-text text-3xl font-bold mb-4">Custom</p>
+                    <ul class="space-y-2 text-sm text-zinc-400 mb-8">
+                        <li><i class="fa-solid fa-check gold-text mr-2"></i>Volume discounts</li>
+                        <li><i class="fa-solid fa-check gold-text mr-2"></i>Purchase orders</li>
+                        <li><i class="fa-solid fa-check gold-text mr-2"></i>Dedicated support</li>
+                    </ul>
+                    <a id="bulk-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                       class="block text-center border border-zinc-700 rounded-xl py-3 text-sm font-medium hover:border-emerald-500/50 hover:text-emerald-400 transition">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Inquire on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Standards -->
+    <section id="research" class="py-20 luxury-gradient border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-14">
+                <h2 class="heading-serif text-3xl md:text-4xl section-header centered">Research Standards</h2>
+                <p class="text-zinc-400 mt-10 max-w-2xl mx-auto">
+                    Every vial is backed by rigorous testing so your work starts with reliable material.
+                </p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-panel rounded-2xl p-8 hover:border-amber-400/30 transition">
+                    <div class="w-12 h-12 rounded-xl vial-icon flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-microscope gold-text text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Third-Party Testing</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Independent HPLC and mass spectrometry analysis on every batch. Certificates of Analysis available on request.
+                    </p>
+                </div>
+                <div class="glass-panel rounded-2xl p-8 hover:border-amber-400/30 transition">
+                    <div class="w-12 h-12 rounded-xl vial-icon flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-snowflake gold-text text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Cold-Chain Integrity</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Lyophilized peptides stored and shipped under controlled conditions to preserve molecular stability and shelf life.
+                    </p>
+                </div>
+                <div class="glass-panel rounded-2xl p-8 hover:border-amber-400/30 transition sm:col-span-2 lg:col-span-1">
+                    <div class="w-12 h-12 rounded-xl vial-icon flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-shield-halved gold-text text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Batch Traceability</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Full lot numbers and purity data with every order. Transparent sourcing from certified manufacturing partners.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-center">
+                <div class="glass-panel rounded-xl py-5 px-4">
+                    <p class="heading-serif text-2xl gold-text mb-1">≥99%</p>
+                    <p class="text-xs text-zinc-500 uppercase tracking-wider">Typical Purity</p>
+                </div>
+                <div class="glass-panel rounded-xl py-5 px-4">
+                    <p class="heading-serif text-2xl gold-text mb-1">HPLC</p>
+                    <p class="text-xs text-zinc-500 uppercase tracking-wider">+ Mass Spec</p>
+                </div>
+                <div class="glass-panel rounded-xl py-5 px-4">
+                    <p class="heading-serif text-2xl gold-text mb-1">Lot #</p>
+                    <p class="text-xs text-zinc-500 uppercase tracking-wider">On Every Vial</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div>
+                    <h2 class="heading-serif text-3xl md:text-4xl section-header mb-8">About Renewed Peptides</h2>
+                    <p class="text-zinc-400 leading-relaxed mb-4">
+                        We supply research institutions, independent laboratories, and academic teams with high-purity peptide compounds.
+                        Our mission is simple: deliver consistent, well-documented materials without compromise.
+                    </p>
+                    <p class="text-zinc-400 leading-relaxed mb-6">
+                        From synthesis to your bench, every step is designed around purity, documentation, and responsible distribution
+                        for legitimate laboratory and research applications only. Orders are placed directly via WhatsApp for personal service.
+                    </p>
+                    <ul class="space-y-3 text-sm text-zinc-300">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check gold-text"></i> ≥99% purity standard across the catalog</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check gold-text"></i> Secure packaging &amp; discreet fulfillment</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check gold-text"></i> Order &amp; support on WhatsApp @RenewedPeps</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="aspect-square max-w-md mx-auto rounded-3xl vial-icon flex flex-col items-center justify-center p-10 text-center">
+                        <img src="Logo.png" alt="Renewed Peptides" class="w-24 h-24 mb-6 object-contain" onerror="this.style.display='none'; document.getElementById('about-icon-fallback').classList.remove('hidden')">
+                        <i class="fa-solid fa-chess-rook text-5xl gold-text mb-6 opacity-80 hidden" id="about-icon-fallback"></i>
+                        <p class="heading-serif text-2xl mb-2">Research Grade</p>
+                        <p class="text-zinc-400 text-sm">Lyophilized · Sterile Vials · Documented Purity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 border-t border-zinc-900">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 class="heading-serif text-3xl md:text-4xl section-header mb-12">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <details class="group glass-panel rounded-xl overflow-hidden">
+                    <summary class="cursor-pointer px-6 py-4 font-medium flex items-center justify-between list-none">
+                        How do I place an order?
+                        <i class="fa-solid fa-chevron-down text-zinc-500 text-xs group-open:rotate-180 transition shrink-0 ml-4"></i>
+                    </summary>
+                    <div class="px-6 pb-4 text-sm text-zinc-400 leading-relaxed">
+                        All purchases are made through WhatsApp. Message us at
+                        <strong class="text-emerald-400">@RenewedPeps</strong>
+                        with the product name, quantity, and any questions. We will confirm pricing, availability, and shipping details.
+                    </div>
+                </details>
+                <details class="group glass-panel rounded-xl overflow-hidden">
+                    <summary class="cursor-pointer px-6 py-4 font-medium flex items-center justify-between list-none">
+                        Are these products for human use?
+                        <i class="fa-solid fa-chevron-down text-zinc-500 text-xs group-open:rotate-180 transition shrink-0 ml-4"></i>
+                    </summary>
+                    <div class="px-6 pb-4 text-sm text-zinc-400 leading-relaxed">
+                        No. All products are sold strictly for laboratory and research use only. They are not intended for human or veterinary use, consumption, or therapeutic applications.
+                    </div>
+                </details>
+                <details class="group glass-panel rounded-xl overflow-hidden">
+                    <summary class="cursor-pointer px-6 py-4 font-medium flex items-center justify-between list-none">
+                        Do you provide Certificates of Analysis?
+                        <i class="fa-solid fa-chevron-down text-zinc-500 text-xs group-open:rotate-180 transition shrink-0 ml-4"></i>
+                    </summary>
+                    <div class="px-6 pb-4 text-sm text-zinc-400 leading-relaxed">
+                        Yes. COAs with HPLC and mass spectrometry data are available for each batch. Request them when you message us on WhatsApp with your order or lot number.
+                    </div>
+                </details>
+                <details class="group glass-panel rounded-xl overflow-hidden">
+                    <summary class="cursor-pointer px-6 py-4 font-medium flex items-center justify-between list-none">
+                        How should peptides be stored?
+                        <i class="fa-solid fa-chevron-down text-zinc-500 text-xs group-open:rotate-180 transition shrink-0 ml-4"></i>
+                    </summary>
+                    <div class="px-6 pb-4 text-sm text-zinc-400 leading-relaxed">
+                        Lyophilized peptides should be stored frozen (−20°C) and protected from light and moisture. Follow your laboratory’s reconstitution and handling protocols.
+                    </div>
+                </details>
+                <details class="group glass-panel rounded-xl overflow-hidden">
+                    <summary class="cursor-pointer px-6 py-4 font-medium flex items-center justify-between list-none">
+                        What is your shipping policy?
+                        <i class="fa-solid fa-chevron-down text-zinc-500 text-xs group-open:rotate-180 transition shrink-0 ml-4"></i>
+                    </summary>
+                    <div class="px-6 pb-4 text-sm text-zinc-400 leading-relaxed">
+                        Orders ship in discreet packaging with tracking. Domestic orders typically leave within 1–2 business days after confirmation on WhatsApp. International shipping depends on destination regulations.
+                    </div>
+                </details>
+                <details class="group glass-panel rounded-xl overflow-hidden">
+                    <summary class="cursor-pointer px-6 py-4 font-medium flex items-center justify-between list-none">
+                        Who can purchase research peptides?
+                        <i class="fa-solid fa-chevron-down text-zinc-500 text-xs group-open:rotate-180 transition shrink-0 ml-4"></i>
+                    </summary>
+                    <div class="px-6 pb-4 text-sm text-zinc-400 leading-relaxed">
+                        Products are intended for qualified researchers and laboratory professionals. By ordering, you confirm materials will be used only for lawful research purposes and handled according to institutional guidelines.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Order -->
+    <section id="contact" class="py-20 border-t border-zinc-900 luxury-gradient">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+            <h2 class="heading-serif text-3xl md:text-4xl section-header centered mb-4">Order on WhatsApp</h2>
+            <p class="text-zinc-400 mt-10 mb-4 max-w-xl mx-auto">
+                Ready to order or have questions about purity data, bulk pricing, or product selection?
+                Message us directly — no online cart required.
+            </p>
+            <p class="text-emerald-400 font-semibold text-lg mb-10">
+                <i class="fa-brands fa-whatsapp mr-2"></i>@RenewedPeps
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a id="contact-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                   class="btn-whatsapp px-8 py-3.5 rounded-2xl font-semibold text-sm inline-flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Message @RenewedPeps
+                </a>
+                <a href="#shop"
+                   class="px-8 py-3.5 rounded-2xl font-semibold text-sm border border-zinc-700 hover:border-amber-400/50 transition">
+                    Browse Catalog
+                </a>
+            </div>
+            <p class="text-xs text-zinc-600 mt-6">Research use only · Fast replies during business hours</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800 bg-zinc-950 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
+                <div class="sm:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="Logo.png" alt="Renewed Peptides" class="h-8 w-8 object-contain" onerror="this.style.display='none'">
+                        <span class="font-bold tracking-tighter text-lg">RENEWED <span class="gold-text">PEPTIDES</span></span>
+                    </div>
+                    <p class="text-zinc-500 text-sm leading-relaxed max-w-sm mb-4">
+                        Premium research peptides for laboratory use. Purity, documentation, and professional service.
+                    </p>
+                    <a id="footer-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 transition">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Order on WhatsApp @RenewedPeps
+                    </a>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider text-zinc-400 mb-4">Explore</h4>
+                    <ul class="space-y-2 text-sm text-zinc-500">
+                        <li><a href="#shop" class="hover:text-amber-400 transition">Shop</a></li>
+                        <li><a href="#pricing" class="hover:text-amber-400 transition">Pricing</a></li>
+                        <li><a href="#research" class="hover:text-amber-400 transition">Research</a></li>
+                        <li><a href="#about" class="hover:text-amber-400 transition">About</a></li>
+                        <li><a href="#faq" class="hover:text-amber-400 transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider text-zinc-400 mb-4">Order</h4>
+                    <ul class="space-y-2 text-sm text-zinc-500">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 mt-0.5"></i>
+                            <span>WhatsApp <strong class="text-zinc-300">@RenewedPeps</strong></span>
+                        </li>
+                        <li class="text-xs text-zinc-600 mt-4">All purchases via WhatsApp only</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-zinc-900 pt-8 text-xs text-zinc-600 leading-relaxed">
+                <p class="mb-3">
+                    <strong class="text-zinc-500">LEGAL DISCLAIMER:</strong>
+                    All products sold by Renewed Peptides are intended solely for laboratory and research use only.
+                    They are not drugs, food, or cosmetics and are not intended for human or animal consumption, diagnosis, treatment, or prevention of any disease.
+                    By purchasing, you confirm you are a qualified researcher and will handle materials in accordance with applicable laws and institutional guidelines.
+                </p>
+                <p>© <span id="year"></span> Renewed Peptides. All rights reserved. Research use only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div id="modal-content" class="modal pointer-events-auto bg-slate-950/95 border border-cyan-500/20 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl shadow-cyan-900/20 backdrop-blur-xl">
+            </div>
+        </div>
+    </div>
+
+    </div><!-- /.site-content -->
+
+    <!-- Floating WhatsApp button -->
+    <a id="float-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+       class="wa-float fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25d366] text-white flex items-center justify-center text-3xl"
+       aria-label="Order on WhatsApp @RenewedPeps"
+       title="Order on WhatsApp @RenewedPeps">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        /* =========================================================
+           WhatsApp ordering — no cart / no checkout
+           Handle: @RenewedPeps
+           Optional: set WHATSAPP_PHONE to digits with country code
+           (e.g. "15551234567") for a direct chat link.
+           Leave empty to open WhatsApp with a prefilled message.
+           ========================================================= */
+        var WHATSAPP_HANDLE = 'RenewedPeps';
+        var WHATSAPP_PHONE = ''; // e.g. '15551234567' if you have a number
+
+        function buildWhatsAppUrl(message) {
+            var text = encodeURIComponent(message);
+            if (WHATSAPP_PHONE) {
+                return 'https://wa.me/' + WHATSAPP_PHONE.replace(/\D/g, '') + '?text=' + text;
+            }
+            // Username / handle deep link with prefilled inquiry
+            return 'https://wa.me/' + WHATSAPP_HANDLE + '?text=' + text;
+        }
+
+        function generalOrderMessage() {
+            return 'Hi @' + WHATSAPP_HANDLE + '! I am interested in ordering research peptides from Renewed Peptides (for laboratory / research use only).';
+        }
+
+        function productOrderMessage(product) {
+            return (
+                'Hi @' + WHATSAPP_HANDLE + '! I would like to order:\n\n' +
+                '• Product: ' + product.name + '\n' +
+                '• Size: ' + product.size + '\n' +
+                '• Catalog price: $' + Number(product.price).toFixed(2) + '\n\n' +
+                'This is for laboratory and research use only. Please confirm availability and shipping.'
+            );
+        }
+
+        function bulkOrderMessage() {
+            return 'Hi @' + WHATSAPP_HANDLE + '! I am inquiring about bulk / institutional pricing for research peptides from Renewed Peptides.';
+        }
+
+        function multiPackMessage() {
+            return 'Hi @' + WHATSAPP_HANDLE + '! I am interested in multi-pack pricing (3+ vials) for research peptides from Renewed Peptides.';
+        }
+
+        function orderProduct(id) {
+            var product = PRODUCTS.find(function (p) { return p.id === id; });
+            if (!product) return;
+            window.open(buildWhatsAppUrl(productOrderMessage(product)), '_blank', 'noopener,noreferrer');
+        }
+
+        function wireWhatsAppLinks() {
+            var general = buildWhatsAppUrl(generalOrderMessage());
+            var bulk = buildWhatsAppUrl(bulkOrderMessage());
+            var multi = buildWhatsAppUrl(multiPackMessage());
+
+            var map = {
+                'nav-whatsapp': general,
+                'mobile-whatsapp': general,
+                'hero-whatsapp': general,
+                'contact-whatsapp': general,
+                'footer-whatsapp': general,
+                'float-whatsapp': general,
+                'pricing-whatsapp': multi,
+                'bulk-whatsapp': bulk
+            };
+
+            Object.keys(map).forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.href = map[id];
+            });
+        }
+
+        /* Catalog matches Price Sheet 7-5-26 only */
+        var PRODUCTS = [
+            {
+                id: 'retatrutide',
+                name: 'Retatrutide',
+                category: 'metabolic',
+                size: '20mg',
+                price: 80,
+                desc: 'Triple antagonist for powerful weight loss.',
+                image: 'products/retatrutide.jpg',
+                icon: 'fa-fire'
+            },
+            {
+                id: 'klow',
+                name: 'KLOW',
+                category: 'healing',
+                size: '80mg',
+                price: 80,
+                desc: 'Quadblend for advanced tissue repair and inflammation control.',
+                image: 'products/klow.jpg',
+                icon: 'fa-heart-pulse'
+            },
+            {
+                id: 'tesamorelin',
+                name: 'Tesamorelin',
+                category: 'growth',
+                size: '10mg',
+                price: 50,
+                desc: 'Stimulates growth hormone release to reduce belly fat.',
+                image: 'products/tesamorelin.jpg',
+                icon: 'fa-chart-line'
+            },
+            {
+                id: 'semax',
+                name: 'Semax',
+                category: 'cognitive',
+                size: '10mg',
+                price: 40,
+                desc: 'Boosts mental focus, memory, and cognition.',
+                image: 'products/semax.jpg',
+                icon: 'fa-brain'
+            },
+            {
+                id: 'mots-c',
+                name: 'MOTS-C',
+                category: 'metabolic',
+                size: '10mg',
+                price: 40,
+                desc: 'Boosts energy metabolism and enhances physical endurance.',
+                image: 'products/mots-c.jpg',
+                icon: 'fa-bolt'
+            },
+            {
+                id: 'nad-plus',
+                name: 'NAD+',
+                category: 'metabolic',
+                size: '500mg',
+                price: 40,
+                desc: 'Fuels cellular energy, slows aging, and repairs DNA.',
+                image: 'products/nad-plus.jpg',
+                icon: 'fa-atom'
+            },
+            {
+                id: 'selank',
+                name: 'Selank',
+                category: 'cognitive',
+                size: '10mg',
+                price: 40,
+                desc: 'Reduces anxiety, stabilizes mood, and boosts cognition.',
+                image: 'products/selank.jpg',
+                icon: 'fa-brain'
+            },
+            {
+                id: 'epithalon',
+                name: 'Epithalon',
+                category: 'healing',
+                size: '10mg',
+                price: 40,
+                desc: 'Supports longevity, cellular repair, and circadian rhythm regulation.',
+                image: 'products/epithalon.jpg',
+                icon: 'fa-hourglass-half'
+            }
+        ];
+
+        var activeFilter = 'all';
+
+        function formatPrice(n) {
+            var num = Number(n);
+            return '$' + (num % 1 === 0 ? String(num) : num.toFixed(2));
+        }
+
+        function productImageHtml(p, className) {
+            className = className || '';
+            if (p.image) {
+                return '<img src="' + p.image + '" alt="' + p.name + '" class="' + className + '" loading="lazy" onerror="this.style.display=\'none\'; if(this.nextElementSibling) this.nextElementSibling.style.display=\'flex\';">';
+            }
+            return '';
+        }
+
+        function toggleMobileMenu() {
+            var menu = document.getElementById('mobile-menu');
+            var icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function openModal(id) {
+            var p = PRODUCTS.find(function (x) { return x.id === id; });
+            if (!p) return;
+            var waUrl = buildWhatsAppUrl(productOrderMessage(p));
+            var imgBlock =
+                '<div class="rounded-xl overflow-hidden mb-6 border border-cyan-500/15 bg-zinc-950 relative aspect-[4/3]">' +
+                productImageHtml(p, 'w-full h-full object-cover') +
+                '<div class="hidden absolute inset-0 vial-icon items-center justify-center">' +
+                '<i class="fa-solid ' + p.icon + ' text-5xl gold-text opacity-70"></i></div></div>';
+            document.getElementById('modal-content').innerHTML =
+                '<div class="p-6 md:p-8">' +
+                '<div class="flex justify-between items-start mb-6">' +
+                '<div><span class="peptide-badge text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded-full">' + p.category + '</span>' +
+                '<h3 id="modal-title" class="heading-serif text-2xl mt-3">' + p.name + '</h3></div>' +
+                '<button type="button" onclick="closeModal()" class="p-2 rounded-lg hover:bg-zinc-800 transition" aria-label="Close">' +
+                '<i class="fa-solid fa-times"></i></button></div>' +
+                imgBlock +
+                '<div class="grid grid-cols-2 gap-3 mb-6 text-center text-sm">' +
+                '<div class="bg-zinc-800/50 rounded-lg py-3"><p class="text-zinc-500 text-xs mb-1">Size</p><p class="font-medium">' + p.size + '</p></div>' +
+                '<div class="bg-zinc-800/50 rounded-lg py-3"><p class="text-zinc-500 text-xs mb-1">Price</p><p class="gold-text font-medium">' + formatPrice(p.price) + '</p></div>' +
+                '</div>' +
+                '<p class="text-zinc-400 text-sm leading-relaxed mb-6">' + p.desc + '</p>' +
+                '<p class="text-xs text-amber-400/80 mb-6 flex items-start gap-2">' +
+                '<i class="fa-solid fa-triangle-exclamation mt-0.5"></i>' +
+                '<span>For laboratory and research use only. Not for human consumption or therapeutic use.</span></p>' +
+                '<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">' +
+                '<span class="heading-serif text-3xl gold-text">' + formatPrice(p.price) + '</span>' +
+                '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-6 py-3 rounded-2xl font-semibold text-sm inline-flex items-center justify-center gap-2">' +
+                '<i class="fa-brands fa-whatsapp text-lg"></i> Order on WhatsApp</a></div>' +
+                '<p class="text-xs text-zinc-500 mt-4 text-center sm:text-left">Opens WhatsApp to @' + WHATSAPP_HANDLE + ' with this product pre-filled.</p></div>';
+            document.getElementById('product-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderProducts() {
+            var grid = document.getElementById('product-grid');
+            var list = activeFilter === 'all'
+                ? PRODUCTS
+                : PRODUCTS.filter(function (p) { return p.category === activeFilter; });
+
+            if (!list.length) {
+                grid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-12">No products in this category.</p>';
+                return;
+            }
+
+            grid.innerHTML = list.map(function (p) {
+                var waUrl = buildWhatsAppUrl(productOrderMessage(p));
+                return (
+                    '<article class="product-card rounded-2xl overflow-hidden flex flex-col cursor-pointer" onclick="openModal(\'' + p.id + '\')">' +
+                    '<div class="aspect-[4/3] relative overflow-hidden bg-zinc-950">' +
+                    productImageHtml(p, 'w-full h-full object-cover transition duration-300 group-hover:scale-105') +
+                    '<div class="hidden absolute inset-0 vial-icon items-center justify-center">' +
+                    '<i class="fa-solid ' + p.icon + ' text-4xl gold-text opacity-70"></i></div>' +
+                    '<span class="absolute top-3 left-3 peptide-badge text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded-full">' + p.category + '</span></div>' +
+                    '<div class="p-5 flex flex-col flex-1">' +
+                    '<div class="flex items-start justify-between gap-2 mb-2">' +
+                    '<h3 class="font-semibold text-lg leading-tight">' + p.name + '</h3>' +
+                    '<span class="text-xs text-zinc-500 whitespace-nowrap">' + p.size + '</span></div>' +
+                    '<p class="text-sm text-zinc-400 line-clamp-2 mb-4 flex-1">' + p.desc + '</p>' +
+                    '<div class="flex items-center justify-between gap-3 mt-auto">' +
+                    '<span class="heading-serif text-xl gold-text">' + formatPrice(p.price) + '</span>' +
+                    '<div class="flex gap-2">' +
+                    '<button type="button" onclick="event.stopPropagation(); openModal(\'' + p.id + '\')" class="px-3 py-2 text-xs border border-zinc-700 rounded-xl hover:border-amber-400/50 transition">Details</button>' +
+                    '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="btn-whatsapp px-3 py-2 text-xs rounded-xl font-semibold inline-flex items-center" aria-label="Order ' + p.name + ' on WhatsApp" title="Order on WhatsApp">' +
+                    '<i class="fa-brands fa-whatsapp"></i></a></div></div></div></article>'
+                );
+            }).join('');
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.filter-btn').forEach(function (b) {
+                    b.classList.remove('active');
+                });
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                renderProducts();
+            });
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+        wireWhatsAppLinks();
+        renderProducts();
+
+        /* Floating chemistry particles */
+        (function spawnParticles() {
+            var host = document.getElementById('particles');
+            if (!host) return;
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var count = reduce ? 0 : 28;
+            for (var i = 0; i < count; i++) {
+                var p = document.createElement('span');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (12 + Math.random() * 18) + 's';
+                p.style.animationDelay = (-Math.random() * 20) + 's';
+                p.style.opacity = String(0.3 + Math.random() * 0.5);
+                host.appendChild(p);
+            }
+        })();
+    </script>
+</body>
+</html>
